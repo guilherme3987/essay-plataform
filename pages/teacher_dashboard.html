@@ -22,7 +22,7 @@
                 <h3 class="font-extrabold text-slate-900 text-base">Apontar Erro</h3>
                 <p class="text-xs text-slate-400 mt-1">Selecione a competência afetada e descreva o erro marcado.</p>
             </div>
-            <div id="modal-comps" class="grid grid-cols-5 gap-2"></div>
+            <div id="modal-comps" class="grid grid-cols-3 sm:grid-cols-5 gap-2"></div>
             <div id="modal-desc" class="hidden rounded-xl px-4 py-3"></div>
             <textarea id="modal-comment" rows="3" placeholder="Descreva o erro encontrado neste trecho..." class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm resize-none outline-none focus:border-indigo-400 transition-colors leading-relaxed"></textarea>
             <div class="flex gap-3">
@@ -36,7 +36,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <div class="flex items-center gap-3 sm:gap-4">
                 <span class="text-white font-extrabold text-lg sm:text-xl tracking-tight">RedaçãoPro</span>
-                <span class="h-4 w-px bg-slate-700"></span>
+                <span class="h-4 w-px bg-slate-700 hidden sm:block"></span>
                 <span class="text-slate-400 text-[9px] sm:text-[10px] uppercase tracking-widest font-bold hidden sm:block">Portal do Avaliador</span>
             </div>
 
@@ -46,10 +46,18 @@
                 <button onclick="switchTeacherView('classes')" class="text-xs font-bold text-slate-300 hover:text-white transition-colors uppercase tracking-widest">Turmas</button>
             </div>
 
-            <div class="flex items-center gap-4 sm:gap-6">
+            <div class="flex items-center gap-3 sm:gap-6">
                 <span class="hidden sm:block text-slate-300 text-xs font-bold uppercase tracking-wider"><span data-first-name></span></span>
                 <a href="../index.html" class="text-[9px] sm:text-[10px] font-bold text-slate-400 hover:text-white transition-colors uppercase tracking-widest px-2 py-1 hover:bg-slate-800 rounded">TROCAR PERFIL</a>
+                <button type="button" class="nb-app-toggle md:hidden" aria-label="Abrir menu" aria-expanded="false" aria-controls="teacher-mobile-menu">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </button>
             </div>
+        </div>
+        <div id="teacher-mobile-menu" class="nb-app-mobile-menu md:hidden">
+            <button onclick="switchTeacherView('queue');closeAppMenu('teacher-mobile-menu')">Fila de Correção</button>
+            <button onclick="switchTeacherView('themes');closeAppMenu('teacher-mobile-menu')">Gerenciar Temas</button>
+            <button onclick="switchTeacherView('classes');closeAppMenu('teacher-mobile-menu')">Turmas</button>
         </div>
     </nav>
 
@@ -183,59 +191,81 @@
         </div>
 
         <!-- VIEW: WORKSPACE DE CORREÇÃO -->
-        <!-- FIX: removida a classe "grid" do estado hidden; o display é gerenciado pelo JS -->
         <div id="view-workspace" class="hidden">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <div class="lg:col-span-4 order-1 lg:order-2 space-y-5 lg:sticky lg:top-24 pb-4">
-                    <div class="flex items-center justify-between">
-                        <button id="btn-back" class="text-[10px] sm:text-xs font-bold text-slate-500 hover:text-indigo-600 uppercase tracking-widest transition-colors flex items-center gap-2 group">
-                            <span class="group-hover:-translate-x-1 transition-transform">←</span> VOLTAR À FILA
-                        </button>
-                        <span id="student-name" class="text-sm font-semibold text-slate-600 truncate ml-3">Aluno</span>
-                    </div>
-
-                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                        <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-                            <h3 class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Pontuação por Competência</h3>
-                            <div>
-                                <span id="total-score" class="text-2xl font-black text-slate-900">0</span>
-                                <span class="text-sm text-slate-400 font-semibold">/1000</span>
-                            </div>
-                        </div>
-                        <div class="h-1.5 bg-slate-100">
-                            <div id="score-bar" class="h-full bg-indigo-500 transition-all duration-500" style="width: 0%"></div>
-                        </div>
-                        <div id="comp-levels-container" class="p-4 space-y-3"></div>
-                    </div>
-
-                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
-                        <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-400">Parecer Final</label>
-                        <textarea id="general-feedback" rows="4" placeholder="Escreva o feedback construtivo para o aluno..." class="w-full p-4 bg-slate-50 border-2 border-slate-100 rounded-xl text-sm resize-none outline-none focus:border-indigo-400 transition-colors leading-relaxed"></textarea>
-                        <button id="btn-publish" onclick="submitCorrection('final')" class="w-full bg-slate-900 hover:bg-slate-700 active:scale-95 text-white font-bold py-4 rounded-xl uppercase tracking-widest text-xs transition-all duration-200">PUBLICAR RESULTADO FINAL</button>
-                        <button id="btn-draft" onclick="submitCorrection('draft')" class="w-full bg-white border-2 border-slate-200 hover:border-slate-300 hover:bg-slate-50 active:scale-95 text-slate-600 font-bold py-3 rounded-xl text-[10px] uppercase tracking-widest transition-all duration-200">SALVAR RASCUNHO ATUAL</button>
-                    </div>
-
-                    <div id="comments-box" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                        <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-                            <h3 class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Apontamentos na Redação</h3>
-                            <span id="comments-count" class="text-xs font-black text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full">0</span>
-                        </div>
-                        <div id="comments-list" class="p-4 space-y-2 max-h-64 overflow-y-auto"></div>
-                    </div>
+            <div class="space-y-6">
+                <div class="flex items-center justify-between">
+                    <button id="btn-back" class="text-[10px] sm:text-xs font-bold text-slate-500 hover:text-indigo-600 uppercase tracking-widest transition-colors flex items-center gap-2 group">
+                        <span class="group-hover:-translate-x-1 transition-transform">←</span> VOLTAR À FILA
+                    </button>
+                    <span id="student-name" class="text-sm font-semibold text-slate-600 truncate ml-3">Aluno</span>
                 </div>
 
-                <div class="lg:col-span-8 order-2 lg:order-1 space-y-3">
-                    <div id="comp-legends" class="flex flex-wrap gap-2"></div>
-                    <div class="bg-white p-2 sm:p-3 rounded-2xl border border-slate-200 shadow-sm">
-                        <div class="w-full overflow-x-auto bg-slate-50 rounded-xl">
-                            <div id="drawing-area" class="relative min-w-[700px] md:min-w-full inline-block cursor-crosshair select-none">
+                <div class="space-y-3 nb-essay-block">
+                    <div class="flex items-center justify-between gap-3 flex-wrap">
+                        <div id="comp-legends" class="flex flex-wrap gap-2"></div>
+                        <button type="button" id="btn-fullscreen-essay" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 text-[10px] font-bold uppercase tracking-widest transition-colors shrink-0">
+                            <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+                            <span>Tela cheia</span>
+                        </button>
+                    </div>
+                    <div id="essay-frame" class="bg-white p-2 sm:p-3 rounded-2xl border border-slate-200 shadow-sm nb-essay-frame">
+                        <div class="w-full overflow-x-auto bg-slate-50 rounded-xl nb-essay-scroll">
+                            <div id="drawing-area" class="relative w-full min-w-0 cursor-crosshair select-none" style="touch-action: none;">
                                 <img id="essay-image" src="" class="w-full h-auto block rounded-xl" draggable="false" />
                                 <svg id="svg-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute top-0 left-0 w-full h-full pointer-events-none"></svg>
                                 <div id="markers-overlay" class="absolute top-0 left-0 w-full h-full pointer-events-none"></div>
                             </div>
                         </div>
                     </div>
-                    <p class="text-center text-[11px] text-slate-400 font-medium"><svg class="w-3.5 h-3.5 inline-block -mt-0.5 mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.5 5.5 3 3"/><path d="M4 20h4l11-11a2.12 2.12 0 0 0-3-3L5 17v3Z"/></svg> Arraste sobre a redação para marcar um trecho</p>
+                    <p class="text-center text-[11px] text-slate-400 font-medium nb-essay-hint"><svg class="w-3.5 h-3.5 inline-block -mt-0.5 mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.5 5.5 3 3"/><path d="M4 20h4l11-11a2.12 2.12 0 0 0-3-3L5 17v3Z"/></svg> Arraste sobre a redação para marcar um trecho (mouse ou toque)</p>
+                </div>
+
+                <button type="button" id="mobile-score-fab" class="nb-score-fab" aria-expanded="false" aria-controls="mobile-score-sheet">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 16v-5M11 16V7M16 16v-8M21 16V4"/></svg>
+                    <span>Pontuar</span>
+                </button>
+
+                <div id="mobile-score-sheet" class="nb-mobile-sheet" aria-hidden="true">
+                    <div class="nb-mobile-sheet__backdrop" data-close-sheet></div>
+                    <div class="nb-mobile-sheet__panel space-y-5">
+                        <div class="nb-mobile-sheet__handle"></div>
+                        <div class="nb-mobile-sheet__header">
+                            <div>
+                                <p class="nb-mobile-sheet__eyebrow">Correção</p>
+                                <h3 class="nb-mobile-sheet__title">Pontuação e parecer</h3>
+                            </div>
+                            <button type="button" class="nb-mobile-sheet__close" data-close-sheet aria-label="Fechar pontuação">Fechar</button>
+                        </div>
+
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                                <h3 class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Pontuação por Competência</h3>
+                                <div>
+                                    <span id="total-score" class="text-2xl font-black text-slate-900">0</span>
+                                    <span class="text-sm text-slate-400 font-semibold">/1000</span>
+                                </div>
+                            </div>
+                            <div class="h-1.5 bg-slate-100">
+                                <div id="score-bar" class="h-full bg-indigo-500 transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                            <div id="comp-levels-container" class="p-4 space-y-3"></div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+                            <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-400">Parecer Final</label>
+                            <textarea id="general-feedback" rows="4" placeholder="Escreva o feedback construtivo para o aluno..." class="w-full p-4 bg-slate-50 border-2 border-slate-100 rounded-xl text-sm resize-none outline-none focus:border-indigo-400 transition-colors leading-relaxed"></textarea>
+                            <button id="btn-publish" onclick="submitCorrection('final')" class="w-full bg-slate-900 hover:bg-slate-700 active:scale-95 text-white font-bold py-4 rounded-xl uppercase tracking-widest text-xs transition-all duration-200">PUBLICAR RESULTADO FINAL</button>
+                            <button id="btn-draft" onclick="submitCorrection('draft')" class="w-full bg-white border-2 border-slate-200 hover:border-slate-300 hover:bg-slate-50 active:scale-95 text-slate-600 font-bold py-3 rounded-xl text-[10px] uppercase tracking-widest transition-all duration-200">SALVAR RASCUNHO ATUAL</button>
+                        </div>
+
+                        <div id="comments-box" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                                <h3 class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Apontamentos na Redação</h3>
+                                <span id="comments-count" class="text-xs font-black text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full">0</span>
+                            </div>
+                            <div id="comments-list" class="p-4 space-y-2 max-h-64 overflow-y-auto"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -577,6 +607,7 @@
         };
 
         document.getElementById('btn-back').addEventListener('click', () => {
+            if (typeof closeScoreSheet === 'function') closeScoreSheet();
             document.getElementById('view-workspace').classList.add('hidden');
             document.getElementById('view-queue').classList.remove('hidden');
             activeEssay = null;
@@ -634,7 +665,8 @@
 
         let isDrawing = false,
             currentPath = [],
-            currentPolyline = null;
+            currentPolyline = null,
+            activePointerId = null;
 
         function getCursorPosition(e) {
             const rect = essayImage.getBoundingClientRect();
@@ -644,9 +676,13 @@
             };
         }
 
-        drawingArea.addEventListener('mousedown', (e) => {
+        drawingArea.addEventListener('pointerdown', (e) => {
+            if (e.button !== 0 && e.pointerType === 'mouse') return;
+            if (isDrawing) return;
             e.preventDefault();
             isDrawing = true;
+            activePointerId = e.pointerId;
+            drawingArea.setPointerCapture?.(e.pointerId);
             currentPath = [getCursorPosition(e)];
 
             const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
@@ -661,26 +697,38 @@
             poly.style.mixBlendMode = 'multiply';
 
             svgOverlay.appendChild(poly);
-            currentPolyline = poly; // atribui para o mousemove conseguir atualizar os pontos
+            currentPolyline = poly;
         });
 
-        drawingArea.addEventListener('mousemove', (e) => {
-            if (!isDrawing) return;
+        drawingArea.addEventListener('pointermove', (e) => {
+            if (!isDrawing || e.pointerId !== activePointerId) return;
             currentPath.push(getCursorPosition(e));
             currentPolyline.setAttribute('points', currentPath.map(p => `${p.x},${p.y}`).join(' '));
         });
 
-        function finishDrawing() {
+        function finishDrawing(e) {
             if (!isDrawing) return;
+            if (e && activePointerId !== null && e.pointerId !== activePointerId) return;
             isDrawing = false;
+            activePointerId = null;
             if (currentPath.length < 2) {
                 currentPolyline?.remove();
+                currentPolyline = null;
+                currentPath = [];
                 return;
             }
             openModal();
         }
-        drawingArea.addEventListener('mouseup', finishDrawing);
-        drawingArea.addEventListener('mouseleave', finishDrawing);
+
+        drawingArea.addEventListener('pointerup', finishDrawing);
+        drawingArea.addEventListener('pointercancel', (e) => {
+            if (!isDrawing || e.pointerId !== activePointerId) return;
+            isDrawing = false;
+            activePointerId = null;
+            currentPolyline?.remove();
+            currentPolyline = null;
+            currentPath = [];
+        });
 
         // ─────────────────────────────────────────────
         // MODAL DE APONTAMENTO
@@ -826,6 +874,7 @@
 
                 showToast(status === 'final' ? 'AVALIAÇÃO REGISTRADA' : 'RASCUNHO GUARDADO', 'success');
                 if (status === 'final') {
+                    if (typeof closeScoreSheet === 'function') closeScoreSheet();
                     setTimeout(() => {
                         document.getElementById('view-workspace').classList.add('hidden');
                         document.getElementById('view-queue').classList.remove('hidden');
@@ -1014,6 +1063,93 @@
         // INICIALIZAÇÃO
         // ─────────────────────────────────────────────
         loadPendingEssays();
+
+        document.querySelectorAll('.nb-app-toggle[aria-controls]').forEach(btn => {
+            const menu = document.getElementById(btn.getAttribute('aria-controls'));
+            if (!menu) return;
+            btn.addEventListener('click', () => {
+                const open = menu.classList.toggle('is-open');
+                btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+        });
+        window.closeAppMenu = (id) => {
+            const m = document.getElementById(id);
+            if (m) m.classList.remove('is-open');
+            document.querySelectorAll(`.nb-app-toggle[aria-controls="${id}"]`).forEach(b => b.setAttribute('aria-expanded', 'false'));
+        };
+        document.addEventListener('click', (e) => {
+            document.querySelectorAll('.nb-app-mobile-menu.is-open').forEach(menu => {
+                const btn = document.querySelector(`.nb-app-toggle[aria-controls="${menu.id}"]`);
+                if (menu.contains(e.target) || (btn && btn.contains(e.target))) return;
+                menu.classList.remove('is-open');
+                if (btn) btn.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        const scoreFab = document.getElementById('mobile-score-fab');
+        const scoreSheet = document.getElementById('mobile-score-sheet');
+        const openScoreSheet = () => {
+            if (!scoreSheet) return;
+            scoreSheet.classList.add('is-open');
+            scoreSheet.setAttribute('aria-hidden', 'false');
+            scoreFab?.setAttribute('aria-expanded', 'true');
+            document.body.style.overflow = 'hidden';
+        };
+        const closeScoreSheet = () => {
+            if (!scoreSheet) return;
+            scoreSheet.classList.remove('is-open');
+            scoreSheet.setAttribute('aria-hidden', 'true');
+            scoreFab?.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+        };
+        scoreFab?.addEventListener('click', () => {
+            if (scoreSheet?.classList.contains('is-open')) closeScoreSheet();
+            else openScoreSheet();
+        });
+        scoreSheet?.querySelectorAll('[data-close-sheet]').forEach(el => el.addEventListener('click', closeScoreSheet));
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeScoreSheet();
+        });
+
+        const fullscreenBtn = document.getElementById('btn-fullscreen-essay');
+        const essayFrame = document.getElementById('essay-frame');
+        const getFullscreenEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+        const setPseudoFullscreen = (on) => {
+            if (!essayFrame) return;
+            essayFrame.classList.toggle('is-pseudo-fullscreen', on);
+            document.body.style.overflow = on ? 'hidden' : (scoreSheet?.classList.contains('is-open') ? 'hidden' : '');
+            updateFullscreenBtn();
+        };
+        const updateFullscreenBtn = () => {
+            const active = getFullscreenEl() === essayFrame || essayFrame?.classList.contains('is-pseudo-fullscreen');
+            if (!fullscreenBtn) return;
+            fullscreenBtn.querySelector('span').textContent = active ? 'Sair da tela cheia' : 'Tela cheia';
+            fullscreenBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        };
+        fullscreenBtn?.addEventListener('click', async () => {
+            if (!essayFrame) return;
+            const apiActive = getFullscreenEl() === essayFrame;
+            const pseudoActive = essayFrame.classList.contains('is-pseudo-fullscreen');
+            if (apiActive) {
+                try { await (document.exitFullscreen?.() || document.webkitExitFullscreen?.()); } catch {}
+                return;
+            }
+            if (pseudoActive) { setPseudoFullscreen(false); return; }
+            try {
+                if (essayFrame.requestFullscreen || essayFrame.webkitRequestFullscreen) {
+                    await (essayFrame.requestFullscreen?.() || essayFrame.webkitRequestFullscreen?.());
+                } else {
+                    setPseudoFullscreen(true);
+                }
+            } catch {
+                setPseudoFullscreen(true);
+            }
+        });
+        document.addEventListener('fullscreenchange', updateFullscreenBtn);
+        document.addEventListener('webkitfullscreenchange', updateFullscreenBtn);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && essayFrame?.classList.contains('is-pseudo-fullscreen')) setPseudoFullscreen(false);
+        });
     </script>
 </body>
 

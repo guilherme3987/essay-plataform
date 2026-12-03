@@ -21,7 +21,7 @@
         .nb-legal { padding-block: 2rem; }
         @media (max-width: 767px) {
             .nb-hero-grid { grid-template-columns: 1fr; }
-            .nb-hero-art::before { inset: 12px -10px -10px 12px; }
+            .nb-hero-art::before { inset: 12px 0 -10px 12px; }
         }
     </style>
 </head>
@@ -51,16 +51,21 @@
                     <span class="nb-brand__sub">Caderno de correções</span>
                 </span>
             </a>
-            <nav class="nb-nav__links" aria-label="Navegação principal">
+            <nav class="nb-nav__links" id="nb-nav-links" aria-label="Navegação principal">
                 <a href="#inicio">Início</a>
                 <a href="#como-funciona">Como funciona</a>
                 <a href="#roteiro">Roteiro</a>
                 <a href="#perfis">Perfis</a>
                 <a href="#contato">Contato</a>
             </nav>
-            <button type="button" class="nb-btn nb-btn--dark" onclick="document.getElementById('perfis').scrollIntoView({behavior:'smooth'})">
-                Escolher perfil
-            </button>
+            <div style="display:flex;align-items:center;gap:.75rem">
+                <button type="button" class="nb-btn nb-btn--dark nb-nav__cta" onclick="document.getElementById('perfis').scrollIntoView({behavior:'smooth'})">
+                    Escolher perfil
+                </button>
+                <button type="button" class="nb-nav__toggle nb-btn nb-btn--ghost" aria-label="Abrir menu" aria-expanded="false" aria-controls="nb-nav-links">
+                    <svg aria-hidden="true" style="width:18px;height:18px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -316,7 +321,7 @@
                 </div>
             </div>
 
-            <div class="nb-legal" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem;border-top:1px solid rgba(248,246,241,.1)">
+            <div class="nb-legal">
                 <div id="privacidade">
                     <h4>Privacidade</h4>
                     <p style="font-size:.8125rem;margin:0">Os registros desta demonstração ficam no seu dispositivo e podem ser apagados a qualquer momento pelo botão “Reiniciar caderno”.</p>
@@ -337,5 +342,23 @@
             </div>
         </div>
     </footer>
+    <script>
+        (() => {
+            const toggle = document.querySelector('.nb-nav__toggle');
+            const links = document.getElementById('nb-nav-links');
+            if (!toggle || !links) return;
+            const close = () => { links.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); };
+            toggle.addEventListener('click', () => {
+                const open = links.classList.toggle('is-open');
+                toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+            links.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+            document.addEventListener('click', (e) => {
+                if (!links.classList.contains('is-open')) return;
+                if (e.target.closest('.nb-nav__inner')) return;
+                close();
+            });
+        })();
+    </script>
 </body>
 </html>
