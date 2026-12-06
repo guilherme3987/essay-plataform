@@ -319,5 +319,21 @@
     rb.onclick = () => { if (confirm('Reiniciar o caderno e voltar ao estado inicial?')) window.demoReset(); };
     pill.appendChild(rb);
     document.body.appendChild(pill);
+
+    // Faixa de aviso em todas as páginas: plano Trial + link do formulário (demo/config.js).
+    const cfg = window.DEMO_CONFIG || {};
+    if (!document.getElementById('trial-strip')) {
+      const strip = document.createElement('div');
+      strip.id = 'trial-strip';
+      strip.style.cssText = 'background:#fff3a8;color:#1a1a1a;border-bottom:2px dashed #1a1a1a;font:400 14px "Patrick Hand","Comic Sans MS",cursive;padding:8px 16px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:center;text-align:center;position:relative;z-index:50';
+      strip.innerHTML = '<span style="background:#1a1a1a;color:#fff3a8;padding:1px 8px;letter-spacing:.12em;font-weight:700">TRIAL</span>'
+        + '<span><b>Plano atual: Trial (fase de teste).</b> A plataforma está em testes e nada aqui é cobrado.</span>'
+        + '<a data-feedback-link href="#" target="_blank" rel="noopener" style="color:#1a1a1a;font-weight:700;text-decoration:underline">Responder formulário de feedback →</a>';
+      document.body.insertBefore(strip, document.body.firstChild);
+    }
+    document.querySelectorAll('[data-feedback-link]').forEach(a => {
+      if (cfg.formUrl) a.href = cfg.formUrl;
+      else a.addEventListener('click', e => { e.preventDefault(); alert('O link do formulário ainda não foi configurado em demo/config.js.'); });
+    });
   });
 })();

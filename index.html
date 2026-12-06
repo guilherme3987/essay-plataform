@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="assets/css/tailwind.css">
     <link rel="stylesheet" href="assets/css/notebook.css">
     <script src="demo/seed.js"></script>
+    <script src="demo/config.js"></script>
     <script src="demo/mock-api.js"></script>
     <style>
         .nb-hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
@@ -56,6 +57,7 @@
                 <a href="#como-funciona">Como funciona</a>
                 <a href="#roteiro">Roteiro</a>
                 <a href="#perfis">Perfis</a>
+                <a href="#feedback">Feedback</a>
                 <a href="#contato">Contato</a>
             </nav>
             <div style="display:flex;align-items:center;gap:.75rem">
@@ -224,6 +226,12 @@
                 Os três perfis mostram o mesmo fluxo sob pontos de vista diferentes. Escolha o caderno do aluno, do professor ou da gestão.
             </p>
 
+            <div role="note" style="margin-top:1.75rem;max-width:62ch;background:#fff3a8;color:#1a1a1a;border:2px dashed #1a1a1a;padding:1rem 1.25rem;font-size:1rem;line-height:1.5">
+                <span style="background:#1a1a1a;color:#fff3a8;padding:1px 8px;letter-spacing:.12em;font-weight:700;margin-right:.5rem">TRIAL</span>
+                <strong>Seu plano atual é o Trial (fase de teste).</strong>
+                A plataforma está em testes e nada nesta demonstração é cobrado. Os planos abaixo são ilustrativos.
+            </div>
+
             <div class="nb-plans" style="margin-top:3.5rem">
                 <article class="nb-card nb-plan nb-reveal">
                     <p class="nb-eyebrow" style="color:#3f8f72">Starter</p>
@@ -279,6 +287,17 @@
                 </div>
             </div>
         </section>
+
+        <section class="nb-section nb-wrap nb-on-dark" id="feedback">
+            <p class="nb-eyebrow">Fase de teste · Trial</p>
+            <h2 class="nb-h2">Testou? Conte como foi.</h2>
+            <p class="nb-muted" style="max-width:62ch;margin-top:1rem">
+                A RedaçãoPro está em fase de teste e a sua opinião orienta o que vem a seguir. Responda ao nosso formulário rápido de feedback, no Google Forms.
+            </p>
+            <div style="margin-top:2rem">
+                <a data-feedback-link href="#" target="_blank" rel="noopener" class="nb-btn nb-btn--accent" style="text-decoration:none">Responder ao formulário de feedback</a>
+            </div>
+        </section>
     </main>
 
     <footer class="nb-footer" id="contato">
@@ -305,6 +324,7 @@
                     <a href="#roteiro">Roteiro</a>
                     <a href="#vozes">Vozes do caderno</a>
                     <a href="#perfis">Perfis</a>
+                    <a href="#feedback">Feedback</a>
                 </div>
                 <div>
                     <h4>Painéis</h4>
@@ -333,7 +353,7 @@
             </div>
 
             <div class="nb-footer__bottom">
-                <span>© 2026 RedaçãoPro · Demonstração local.</span>
+                <span>© 2026 RedaçãoPro · Demonstração local · Fase de teste (Trial).</span>
                 <span style="display:flex;gap:1.25rem;flex-wrap:wrap">
                     <a href="#privacidade">Política de privacidade</a>
                     <a href="#termos">Termos de uso</a>
