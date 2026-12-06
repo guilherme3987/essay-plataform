@@ -54,8 +54,8 @@
     ],
     essays: [
       { id: 1, user_id: 3, file_path: 'assets/demo/redacao-2.webp', status: 'corrected', created_at: '2026-11-10T14:30:00' },
-      { id: 2, user_id: 3, file_path: 'assets/demo/redacao-pendente.jpg', status: 'pending', created_at: '2026-11-20T10:15:00' },
-      { id: 3, user_id: 4, file_path: 'assets/demo/redacao-pendente.jpg', status: 'pending', created_at: '2026-11-22T09:40:00' }
+      { id: 2, user_id: 3, file_path: 'assets/demo/redacao-2.webp', status: 'pending', created_at: '2026-11-20T10:15:00' },
+      { id: 3, user_id: 4, file_path: 'assets/demo/redacao-2.webp', status: 'pending', created_at: '2026-11-22T09:40:00' }
     ],
     corrections: [
       { id: 1, essay_id: 1, teacher_id: 2, score: 920, comp1_score: 160, comp2_score: 200, comp3_score: 160, comp4_score: 200, comp5_score: 200,
